@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Attia | Software, AI and medical imaging</title>
+<meta name="description" content="Youssef Attia is a computer engineer and MSc researcher at the University of New Brunswick working on software, AI and explainable medical imaging.">
+<meta property="og:title" content="Youssef Attia | Software, AI and medical imaging">
+<meta property="og:description" content="Play with a retina, a sleepy driver and a CT phantom. Each one comes from a real project.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://youssefsaad73.github.io/">
+<meta name="theme-color" content="#c4dcd3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d9531e'/%3E%3Ccircle cx='22' cy='15' r='4.5' fill='%23ffc861'/%3E%3Cpath d='M22 15C17 5 9 7 5 12M22 15C17 26 9 25 5 20' fill='none' stroke='%236e1608' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="nav-name" href="#top">Youssef Attia</a>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <h1>Youssef Attia</h1>
+      <p class="lead">I'm a computer engineer who builds software and AI, and I research how to make medical AI show its reasoning to the clinicians who rely on it.</p>
+      <p class="links">
+        <a class="btn" href="#work">Play with my projects</a>
+        <a href="https://github.com/Youssefsaad73">GitHub</a>
+        <a href="https://www.linkedin.com/in/youssef-saad-080583210/">LinkedIn</a>
+      </p>
+    </div>
+    <figure class="hero-eye">
+      <canvas id="fundus" width="640" height="640" tabindex="0" role="img" aria-label="Computer-drawn retina. Move the pointer, or use the arrow keys, to slide a lens that reveals the blood vessels."></canvas>
+      <figcaption>
+        <span>Move the lens to find the vessels. This retina is drawn by code, not taken from a patient.</span>
+        <button id="regrow" type="button">Grow a new eye</button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="work">
+    <h2>Projects you can poke at</h2>
+
+    <article class="project">
+      <div class="project-text">
+        <h3>Can an old-school filter beat a neural network?</h3>
+        <p>When a retinal photo loses contrast, thin vessels vanish first. I compared classical filtering with U-Nets on the DRIVE dataset, making the images steadily worse to see what broke.</p>
+        <p>The standard U-Net wins on clean images, then collapses. The classical pipeline fades slowly. Training the U-Net on degraded images gives the best overlap at every contrast level, yet at the very lowest contrast the classical filter still finds more of the thin vessels.</p>
+        <p class="meta">Python, PyTorch, Kornia, scikit-image. Graduate course project at UNB.</p>
+        <a href="https://github.com/Youssefsaad73/retinal-vessel-segmentation-classical-vs-unet">See the code and results</a>
+      </div>
+      <div class="demo" id="vessel-demo">
+        <div class="demo-pair">
+          <figure><canvas id="lowc" width="240" height="240" role="img" aria-label="The drawn retina at the chosen contrast"></canvas><figcaption>What the camera sees</figcaption></figure>
+          <figure><canvas id="lowc-map" width="240" height="240" role="img" aria-label="Vessels found by a simple filter at the chosen contrast"></canvas><figcaption>What a simple filter finds</figcaption></figure>
+        </div>
+        <label class="slider" for="contrast">Image contrast <output id="contrast-out" for="contrast">100%</output></label>
+        <input id="contrast" type="range" min="0" max="6" step="1" value="0" aria-describedby="chart-note">
+        <div class="seg" role="group" aria-label="Chart metric">
+          <button type="button" data-metric="dice" aria-pressed="true">Overall overlap (Dice)</button>
+          <button type="button" data-metric="thin" aria-pressed="false">Thin vessels found</button>
+        </div>
+        <div id="bars" class="bars" aria-live="polite"></div>
+        <p class="note" id="chart-note">Bars are the measured results from the repo's test set. The two pictures are a live illustration using a much simpler filter.</p>
+      </div>
+    </article>
+
+    <article class="project flip">
+      <div class="project-text">
+        <h3>Eyes Up: a car that notices you're falling asleep</h3>
+        <p>My graduation project, and I led the team. Two camera modules watch for distraction and closing eyes, a voice module listens for fatigue, and a ChatGPT-powered assistant talks to the driver before things go wrong.</p>
+        <p>It took <strong>2nd place in the Valeo Graduation Projects Competition</strong>. Built with Hla Ahmed, Sohaila Ashraf, Daniel Rafik and Mariam Hanafy.</p>
+        <p class="meta">Python, TensorFlow, OpenCV.</p>
+      </div>
+      <div class="demo mirror-demo" id="driver">
+        <svg id="mirror" viewBox="0 0 440 190" role="img" aria-label="Rear-view mirror showing a driver's eyes that follow your pointer">
+          <defs>
+            <clipPath id="glass"><rect x="22" y="38" width="396" height="136" rx="52"/></clipPath>
+            <clipPath id="eyeL"><ellipse cx="142" cy="108" rx="58" ry="38"/></clipPath>
+            <clipPath id="eyeR"><ellipse cx="298" cy="108" rx="58" ry="38"/></clipPath>
+          </defs>
+          <rect x="207" y="0" width="26" height="40" fill="#10302b"/>
+          <rect x="10" y="26" width="420" height="160" rx="64" fill="#10302b"/>
+          <g clip-path="url(#glass)">
+            <rect x="22" y="38" width="396" height="136" fill="#c98b63"/>
+            <g clip-path="url(#eyeL)"><rect x="80" y="66" width="124" height="84" fill="#fffaf0"/><g class="iris"><circle cx="142" cy="108" r="24" fill="#5a3214"/><circle cx="142" cy="108" r="11" fill="#140a04"/><circle cx="150" cy="100" r="5" fill="#fff"/></g><rect class="lid" x="80" y="-22" width="124" height="88" fill="#b0744e"/></g>
+            <g clip-path="url(#eyeR)"><rect x="236" y="66" width="124" height="84" fill="#fffaf0"/><g class="iris"><circle cx="298" cy="108" r="24" fill="#5a3214"/><circle cx="298" cy="108" r="11" fill="#140a04"/><circle cx="306" cy="100" r="5" fill="#fff"/></g><rect class="lid" x="236" y="-22" width="124" height="88" fill="#b0744e"/></g>
+            <path class="brow" d="M88 62Q140 40 196 60" fill="none" stroke="#2b1609" stroke-width="10" stroke-linecap="round"/>
+            <path class="brow" d="M244 60Q300 40 352 62" fill="none" stroke="#2b1609" stroke-width="10" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <p class="speech" id="speech" aria-live="polite">Hi. I'll follow your pointer. Hold still and see what happens.</p>
+        <div class="alert-row"><span id="driver-state">Attentive</span><div class="meter" aria-hidden="true"><i id="alertness"></i></div></div>
+        <button type="button" id="wake">Honk</button>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-text">
+        <h3>Medical image processing toolbox</h3>
+        <p>A desktop app for enhancing medical images: histogram equalization, affine transforms, scaling, and filtering in the spatial and frequency domains.</p>
+        <p>Here is a pocket version. The picture is a Shepp-Logan phantom, the standard test image for CT, washed out on purpose. Try equalizing it, then ruin it with noise and rescue it with the median filter.</p>
+        <p class="meta">Python, OpenCV, PyQt.</p>
+        <a href="https://github.com/Youssefsaad73/ImageProcessing_ToolBox">See the original code</a>
+      </div>
+      <div class="demo">
+        <div class="demo-pair">
+          <figure><canvas id="phantom" width="256" height="256" role="img" aria-label="Shepp-Logan head phantom after your edits"></canvas><figcaption>Phantom</figcaption></figure>
+          <figure><canvas id="hist" width="256" height="256" role="img" aria-label="Histogram of the phantom's grey levels"></canvas><figcaption>Grey levels, dark to bright</figcaption></figure>
+        </div>
+        <div class="tools" role="group" aria-label="Image tools">
+          <button type="button" data-op="equalize">Equalize</button>
+          <button type="button" data-op="noise">Add noise</button>
+          <button type="button" data-op="median">Median filter</button>
+          <button type="button" data-op="blur">Blur</button>
+          <button type="button" data-op="edges">Find edges</button>
+          <button type="button" data-op="rotate">Rotate 15°</button>
+          <button type="button" data-op="reset">Start over</button>
+        </div>
+        <p class="note" id="op-log" aria-live="polite">No edits yet.</p>
+      </div>
+    </article>
+
+    <div class="more">
+      <article>
+        <h3>Deepfake Detective</h3>
+        <p>Decides whether a portrait is real by combining an autoencoder trained only on real faces with a fine-tuned EfficientNet-B0. Grad-CAM, saliency maps, SHAP and LIME show why it decided that. Runs as a Streamlit app.</p>
+        <a href="https://github.com/Youssefsaad73/DeepFake_Classification_Project">Deepfake code</a>
+      </article>
+      <article>
+        <h3>Breast cancer prediction, four ways</h3>
+        <p>The same Wisconsin dataset, four classic models. Test accuracy: logistic regression 95.6%, k-nearest neighbours 95.6%, decision tree 94.7%, random forest 93.9%. The simple ones held their own.</p>
+        <a href="https://github.com/Youssefsaad73/Machine_Learning_Based_Comparative_Analysis_For_Breast_Cancer_Prediction">Breast cancer notebook</a>
+      </article>
+      <article>
+        <h3>EventBrite clone</h3>
+        <p>A cross-platform event app in Flutter, built as a team. I contributed 37 commits to the mobile client.</p>
+        <a href="https://github.com/Youssefsaad73/EventBrite_Clone_CrossPlatform-1">EventBrite clone code</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ol class="jobs">
+      <li><p class="when">Jan 2026 to present<br>Part time</p><div><h3>Software Developer, SharpNexus Canada</h3><p>I ship AI-powered features such as chatbots that live users rely on, from design through release and monitoring. That covers backend services and APIs, Docker, cloud deployment, and connecting LLMs to tools and data through the Model Context Protocol.</p></div></li>
+      <li><p class="when">Jan 2026 to present<br>Part time</p><div><h3>Teaching Assistant, Signal Processing, UNB</h3><p>I lead tutorials and labs on sampling, filtering, and the Fourier and Z transforms, hold office hours, and grade with feedback students can use.</p></div></li>
+      <li><p class="when">Dec 2024 to Dec 2025<br>Full time</p><div><h3>R&amp;D AI Engineer, SEE</h3><p>Built sports performance tracking with YOLO object detection and pose estimation, packaged in Docker and deployed on AWS. Tuned models to run in real time on small devices.</p></div></li>
+      <li><p class="when">Oct 2024 to Dec 2024<br>Full time</p><div><h3>AI Engineer, SAS</h3><p>Developed a supermarket robot that detects and counts products using YOLO, depth cameras and RFID.</p></div></li>
+      <li><p class="when">Jul 2024 to Sep 2024<br>Internship</p><div><h3>AI Engineering Intern, Cognitronix</h3><p>Worked on 3D data estimation models, and implemented image processing methods from recent papers and checked them against published results.</p></div></li>
+      <li><p class="when">Aug 2023 to Dec 2023<br>Internship</p><div><h3>Software Testing and Deployment Intern, Valeo</h3><p>Automated testing and validation workflows in Python.</p></div></li>
+      <li><p class="when">Jun 2023 to Jul 2023<br>Internship</p><div><h3>Machine Learning Intern, ELPO</h3><p>Trained CNN and ResNet image classifiers and put them into a live app that translates American Sign Language, with speech input too.</p></div></li>
+      <li><p class="when">Aug 2022 to Sep 2022<br>Internship</p><div><h3>Software Engineering Intern, Orange Egypt</h3><p>Full-stack web development with .NET and MVC.</p></div></li>
+    </ol>
+  </section>
+
+  <section id="about" class="about">
+    <div>
+      <h2>About</h2>
+      <p>I'm an MSc researcher at the University of New Brunswick, working in machine learning and computer vision. My research is on explainable AI for medical imaging: a prediction is much more useful to a clinician when they can see what it was based on.</p>
+      <p>I trained as both a software and a biomedical engineer, so I'm comfortable on either side of that conversation. I've spent 2+ years taking things to production, including chatbots, backend services and real-time vision, and I like owning a feature from the first sketch to the live release.</p>
+      <p>I want to keep contributing where software, AI and medicine meet.</p>
+      <h3>Education</h3>
+      <dl class="edu">
+        <dt>MSc, Electrical and Computer Engineering (AI focus)</dt><dd>University of New Brunswick, Jan 2026 to Dec 2027 (expected)</dd>
+        <dt>BSc in Engineering (Software and Biomedical)</dt><dd>Cairo University, 2019 to 2024. GPA 3.25/4.0</dd>
+        <dt>Project Management Fundamentals</dt><dd>IBM SkillsBuild certificate, 2026</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>Toolbox</h2>
+      <dl class="skills">
+        <dt>Languages</dt><dd>Python, C/C++, Dart, MATLAB, SQL</dd>
+        <dt>AI and ML</dt><dd>Computer vision, object detection (YOLO), pose estimation, CNNs, RNNs, LLM chatbots, MCP</dd>
+        <dt>Frameworks</dt><dd>PyTorch, TensorFlow, Keras, Flask, Flutter, Qt Designer</dd>
+        <dt>Backend and cloud</dt><dd>REST APIs, Docker, AWS, cloud deployment</dd>
+        <dt>Libraries</dt><dd>NumPy, Pandas, Scikit-learn, OpenCV, Matplotlib, SciPy, Seaborn, Pillow, PyQt5</dd>
+        <dt>Developer tools</dt><dd>Git, VS Code, Visual Studio, Postman</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <h2>Building something in software, AI or medicine?</h2>
+  <p>I'd like to hear about it. I'm based in Fredericton, New Brunswick.</p>
+  <p class="mail"><a href="mailto:youssefsaadlotfy73@gmail.com">youssefsaadlotfy73@gmail.com</a> <button type="button" id="copy">Copy email</button></p>
+  <p class="foot-links"><a href="https://github.com/Youssefsaad73">GitHub</a> <a href="https://www.linkedin.com/in/youssef-saad-080583210/">LinkedIn</a></p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
