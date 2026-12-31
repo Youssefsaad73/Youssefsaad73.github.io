@@ -53,14 +53,8 @@ for (const role of roles) {
   });
   stops.set(role, stop);
 }
-// Oldest first, so tab order and the mobile grid follow the career; newest first on small screens.
-const compact = matchMedia('(max-width: 1080px)');
-const placeStops = () => {
-  const list = [...stops.values()];
-  track.append(...(compact.matches ? list : list.reverse()));
-};
-placeStops();
-compact.addEventListener('change', placeStops);
+// Newest first in the markup so keyboard order matches the page; the timeline itself is placed by date.
+track.append(...[...stops.values()].reverse());
 $('#career').hidden = false;
 $('#career').classList.add('ready');
 describe(roles[0]);
